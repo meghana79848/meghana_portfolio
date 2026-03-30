@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meghana Cyber Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* BODY & THEME */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Orbitron', monospace;
+    color: #00ff00;
+    background: #000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* MATRIX BACKGROUND */
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* MAIN CONTAINER (THE BOX) */
+.main-frame {
+    width: 95%;
+    max-width: 900px;
+    height: 85vh;
+    background: rgba(0, 5, 0, 0.95);
+    border: 2px solid #00ff00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3), inset 0 0 15px rgba(0, 255, 0, 0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER BAR */
+.frame-header {
+    background: #00ff00;
+    color: #000;
+    padding: 5px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* CONTENT AREA */
+.content-area {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: #00ff00 #001100;
+}
+
+/* SCROLLBAR */
+.content-area::-webkit-scrollbar { width: 6px; }
+.content-area::-webkit-scrollbar-track { background: #001100; }
+.content-area::-webkit-scrollbar-thumb { background: #00ff00; }
+
+/* GLITCH EFFECT */
+.glitch {
+    font-size: 22px;
+    animation: glitch 1s infinite;
+    margin-bottom: 20px;
+}
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    50% { text-shadow: -2px -2px blue; }
+    100% { text-shadow: 2px -2px green; }
+}
+
+/* LOGIN SCREEN */
+#login {
+    text-align: center;
+    margin-top: 100px;
+}
+#login.rotateOut { animation: rotateOut 1.0s forwards; }
+@keyframes rotateOut {
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+#login input {
+    background: black;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 12px;
+    font-family: 'Orbitron';
+    text-align: center;
+    width: 250px;
+    outline: none;
+}
+
+/* TERMINAL COMPONENTS */
+#terminal-ui { display: none; }
+.command-input-container {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #004400;
+    padding-top: 10px;
+    margin-top: 20px;
+}
+.command {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    outline: none;
+    width: 100%;
+    font-family: 'Orbitron';
+    padding-left: 10px;
+}
+.suggest { font-size: 11px; opacity: 0.5; color: #00ffff; }
+
+.typing {
+    border-right: 2px solid #00ff00;
+    white-space: pre-wrap;
+    display: inline-block;
+    animation: blink .6s infinite;
+}
+@keyframes blink { 50% { border-color: transparent } }
+
+/* PAGE STYLING (INSIDE BOX) */
+.page { display: none; border-top: 1px solid #00ff00; padding-top: 20px; padding-bottom: 40px; }
+
+.loader {
+    border: 4px solid #002200;
+    border-top: 4px solid #00ff00;
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg) } }
+
+.profile-img { width: 100px; border: 2px solid #00ff00; border-radius: 50%; margin-bottom: 15px; }
+
+/* GRID SYSTEMS */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.project-card {
+    background: rgba(0, 20, 0, 0.5);
+    border: 1px solid #004400;
+    padding: 15px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+.project-card:hover { border-color: #00ff00; background: rgba(0, 40, 0, 0.6); }
+.project-card h3 { font-size: 14px; margin: 0 0 10px 0; color: #00ffff; }
+.project-links { margin-top: 10px; display: flex; gap: 10px; }
+.project-links a { 
+    color: #00ff00; 
+    text-decoration: none; 
+    font-size: 10px; 
+    border: 1px solid #00ff00; 
+    padding: 2px 6px;
+}
+.project-links a:hover { background: #00ff00; color: #000; }
+
+.skill-bar { height: 8px; background: #002200; margin: 5px 0 15px 0; }
+.skill-fill { height: 100%; background: #00ff00; width: 0; transition: width 1.5s ease-in-out; }
+
+.backBtn {
+    margin-top: 20px;
+    padding: 8px 15px;
+    background: transparent;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    cursor: pointer;
+    font-family: 'Orbitron';
+    font-size: 11px;
+}
+.backBtn:hover { background: #00ff00; color: #000; }
+
+.contact-item { margin-bottom: 10px; }
+.contact-item a { color: #00ffff; text-decoration: none; }
+.contact-item a:hover { text-decoration: underline; }
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="main-frame">
+    <div class="frame-header">
+        <span>SECURITY_PROTOCOL_v2.5 // ARCHITECT: MEGHANA</span>
+        <span>STATUS: ENCRYPTED</span>
+    </div>
+
+    <div class="content-area" id="box-content">
+        
+        <!-- Login Module -->
+        <div id="login">
+            <h2 class="glitch">SECURE ACCESS REQUIRED</h2>
+            <p style="font-size: 12px; margin-bottom: 30px;">AUTH_LEVEL: GUEST | KEY_HINT: admin</p>
+            <input id="password" type="password" placeholder="ENTER ACCESS KEY" autofocus>
+        </div>
+
+        <!-- Terminal Output Area -->
+        <div id="terminal-ui">
+            <div id="output" style="font-size: 13px; line-height: 1.6; color: #00cc00;">
+                <div>[SYSTEM] Booting Kernel... OK</div>
+                <div>[SYSTEM] Initializing Neural Interface... OK</div>
+                <div>[SYSTEM] Welcome, Operator. Type 'help' to see protocols.</div>
+                <br>
+            </div>
+
+            <!-- Suggestion / Input Area -->
+            <div id="terminal-input-zone">
+                <div class="suggest" id="suggestion"></div>
+                <div class="command-input-container">
+                    <span style="color: #00ff00;">root@meghana:~#</span>
+                    <input class="command" id="command" autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+
+        <!-- Page: Loader -->
+        <div id="loaderPage" class="page" style="text-align: center;">
+            <div class="loader"></div>
+            <p style="font-size: 12px;">DECRYPTING DATA PACKETS...</p>
+        </div>
+
+        <!-- Page: About -->
+        <div id="aboutPage" class="page">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+                <img class="profile-img" src="https://cdn-icons-png.flaticon.com/512/6997/6997662.png" alt="Meghana">
+                <div>
+                    <h2 style="margin: 0;">Meghana Relangi</h2>
+                    <p style="color: #00ffff; margin: 5px 0;">> Full-Stack Developer & Security Enthusiast</p>
+                </div>
+            </div>
+            <p style="font-size: 13px; line-height: 1.6; margin-top: 20px;">
+                <b>IDENTITY:</b> Python Full-Stack Developer.<br>
+                <b>BIO:</b> Passionate about building secure, scalable applications. Expertise in combining robust backend logic with futuristic frontend designs. Experienced in React, Python, and UI/UX engineering.
+            </p>
+            <div style="margin-top: 15px;">
+                <a href="https://github.com/meghana79848/My-portfolio-.git" target="_blank" style="color:#00ff00; margin-right: 15px;">[ GITHUB_NODE ]</a>
+                <a href="https://www.linkedin.com/in/meghana-relangi-521b08343" target="_blank" style="color:#00ff00;">[ LINKEDIN_NODE ]</a>
+            </div>
+            <button class="backBtn" onclick="goBack()">[ RETURN TO SHELL ]</button>
+        </div>
+
+        <!-- Page: Skills -->
+        <div id="skillsPage" class="page">
+            <h3>System Capabilities</h3>
+            <div style="max-width: 500px;">
+                <div>JS / TypeScript <span style="float:right">90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+                
+                <div>Python (Django/Flask) <span style="float:right">85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+
+                <div>React / Next.js <span style="float:right">88%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div>
+
+                <div>Cyber Security / Encryption <span style="float:right">75%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="75%"></div></div>
+
+                <div>UI/UX & CSS <span style="float:right">95%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+            </div>
+            <button class="backBtn" onclick="goBack()">[ RETURN TO SHELL ]</button>
+        </div>
+
+        <!-- Page: Projects -->
+        <div id="projectsPage" class="page">
+            <h3>Classified Projects</h3>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3>Sky-Watch Weather</h3>
+                    <p>Real-time dashboard utilizing OpenWeatherMap API for secure data visualization.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/meghana79848/microITintership.git" target="_blank">GITHUB</a>
+                        <a href="https://www.linkedin.com/in/meghana-relangi-521b08343" target="_blank">LINKEDIN</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Precision Calc</h3>
+                    <p>High-precision arithmetic engine with local history encryption.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/meghana79848/microITintership.git" target="_blank">GITHUB</a>
+                        <a href="https://www.linkedin.com/posts/meghana-relangi-521b08343_frontenddeveloper-webdev-studentdeveloper-share-7444268738708713472-LuSp?utm_source=share&utm_medium=member_android&rcm=ACoAAFYgrOkB_P3bl1li2jP2YtrQyrmZFeHcDco" target="_blank">LINKEDIN</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>educoin</h3>
+                    <p>Network visualization tool for monitoring suspicious incoming traffic.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/meghana79848/flutter---ecocoinapp.dart.git" target="_blank">GITHUB</a>
+                        <a href="https://www.linkedin.com/posts/meghana-relangi-521b08343_flutter-mobileappdevelopment-studentproject-ugcPost-7444271022721232896-b80r?utm_source=share&utm_medium=member_android&rcm=ACoAAFYgrOkB_P3bl1li2jP2YtrQyrmZFeHcDco" target="_blank">LINKEDIN</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Neural-Grid</h3>
+                    <p>AI performance dashboard with real-time metric tracking.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/meghana79848/pythonfsd.git" target="_blank">GITHUB</a>
+                        <a href="https://www.linkedin.com/in/meghana-relangi-521b08343" target="_blank">LINKEDIN</a>
+                    </div>
+                </div>
+            </div>
+            <button class="backBtn" onclick="goBack()">[ RETURN TO SHELL ]</button>
+        </div>
+
+        <!-- Page: Contact -->
+        <div id="contactPage" class="page">
+            <h3>Secure Communications</h3>
+            <div style="background: rgba(0,255,0,0.05); padding: 20px; border: 1px dashed #00ff00;">
+                <div class="contact-item">
+                    <b>[EMAIL]:</b> <a href="mailto:meghanarelangi731@gmail.com">meghanarelangi731@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <b>[GITHUB]:</b> <a href="https://github.com/meghana79848/pythonfsd.git" target="_blank">github.com/meghana79848</a>
+                </div>
+                <div class="contact-item">
+                    <b>[LINKEDIN]:</b> <a href="https://www.linkedin.com/in/meghana-relangi-521b08343" target="_blank">linkedin.com/in/meghana-relangi</a>
+                </div>
+                <br>
+                <div style="color: #888;">// ALL COMMS ARE END-TO-END ENCRYPTED</div>
+                <div style="color: #888;">// STATUS: AVAILABLE FOR OPPORTUNITIES</div>
+            </div>
+            <button class="backBtn" onclick="goBack()">[ RETURN TO SHELL ]</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* LOGIN LOGIC */
+const passwordInput = document.getElementById("password");
+passwordInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        if (this.value.toLowerCase() === "admin") {
+            document.getElementById("login").classList.add("rotateOut");
+            setTimeout(() => {
+                document.getElementById("login").style.display = "none";
+                document.getElementById("terminal-ui").style.display = "block";
+                document.getElementById("command").focus();
+            }, 1000);
+        } else {
+            this.value = "";
+            this.style.borderColor = "red";
+            this.placeholder = "INVALID KEY";
+            setTimeout(() => { this.style.borderColor = "#00ff00"; }, 1000);
+        }
+    }
+});
+
+/* TERMINAL LOGIC */
+const commandInput = document.getElementById("command");
+const output = document.getElementById("output");
+const suggestion = document.getElementById("suggestion");
+const commands = ["about", "skills", "projects", "contact", "help", "clear", "exit"];
+
+commandInput.addEventListener("input", () => {
+    let val = commandInput.value.toLowerCase().trim();
+    if (!val) { suggestion.innerText = ""; return; }
+    let match = commands.find(c => c.startsWith(val));
+    suggestion.innerText = match ? ("Auto-complete: " + match) : "";
+});
+
+commandInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        let cmd = this.value.toLowerCase().trim();
+        if (!cmd) return;
+
+        let line = document.createElement("div");
+        line.innerHTML = `<span style="color: #00ffff">>> ${cmd}</span>`;
+        output.appendChild(line);
+
+        processCommand(cmd);
+        this.value = "";
+        suggestion.innerText = "";
+        scrollToBottom();
+    }
+    if (e.key === "Tab") {
+        e.preventDefault();
+        let val = commandInput.value.toLowerCase().trim();
+        let match = commands.find(c => c.startsWith(val));
+        if (match) commandInput.value = match;
+    }
+});
+
+function processCommand(cmd) {
+    switch (cmd) {
+        case "help":
+            typeOutput("Protocols: ABOUT, SKILLS, PROJECTS, CONTACT, CLEAR, EXIT");
+            break;
+        case "about": loadPage("aboutPage"); break;
+        case "skills": loadPage("skillsPage"); break;
+        case "projects": loadPage("projectsPage"); break;
+        case "contact": loadPage("contactPage"); break;
+        case "clear": output.innerHTML = ""; break;
+        case "exit": location.reload(); break;
+        default:
+            typeOutput("Unknown signal: '" + cmd + "'. Access 'help' for guidance.");
+    }
+}
+
+function typeOutput(text) {
+    let d = document.createElement("div");
+    d.className = "typing";
+    output.appendChild(d);
+    let i = 0;
+    function t() {
+        if (i < text.length) {
+            d.innerHTML += text[i++];
+            setTimeout(t, 20);
+        } else {
+            d.classList.remove("typing");
+            scrollToBottom();
+        }
+    }
+    t();
+}
+
+function loadPage(pageId) {
+    document.getElementById("terminal-ui").style.display = "none";
+    document.getElementById("loaderPage").style.display = "block";
+    
+    setTimeout(() => {
+        document.getElementById("loaderPage").style.display = "none";
+        document.getElementById(pageId).style.display = "block";
+        
+        if(pageId === "skillsPage") {
+            document.querySelectorAll('.skill-fill').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-width');
+            });
+        }
+    }, 800);
+}
+
+function goBack() {
+    document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+    document.getElementById("terminal-ui").style.display = "block";
+    commandInput.focus();
+}
+
+function scrollToBottom() {
+    const box = document.getElementById("box-content");
+    box.scrollTop = box.scrollHeight;
+}
+
+/* MATRIX ANIMATION */
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.onresize = resize;
+resize();
+
+const columns = Math.floor(window.innerWidth / 20);
+const drops = Array(columns).fill(1);
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0f0";
+    ctx.font = "15px monospace";
+    for (let i = 0; i < drops.length; i++) {
+        const text = String.fromCharCode(Math.random() * 128);
+        ctx.fillText(text, i * 20, drops[i] * 20);
+        if (drops[i] * 20 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    }
+}
+setInterval(draw, 50);
+
+// Ensure box is scrolled properly on init
+window.onload = () => {
+    scrollToBottom();
+}
+</script>
+
+</body>
+</html>
